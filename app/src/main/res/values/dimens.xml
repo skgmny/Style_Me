@@ -17,4 +17,10 @@
 
     <dimen name="memo_height">100dp</dimen>
     <dimen name="outfit_thumbnail_width">40dp</dimen>
+
+    <dimen name="discover_item_spacing">8dp</dimen>
+    <dimen name="discover_item_size">96dp</dimen>
+    <dimen name="discover_section_height">256dp</dimen>
+
+    <dimen name="saved_gallery_spacing">8dp</dimen>
 </resources>

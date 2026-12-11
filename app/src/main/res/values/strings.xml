@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">midterm_2416542</string>
+    <string name="app_name">final_2416542</string>
 
     <string name="style_me_title">StylE ME</string>
     <string name="outfit_guide">Tap to find your style!</string>
@@ -13,7 +13,6 @@
     <string name="close">Close</string>
 
     <string name="save_outfit">Save This Outfit</string>
-    <string name="saved_outfit_count">Saved Outfits: %1$d</string>
 
     <string name="outfit_name_label">Name This Outfit</string>
     <string name="memo_label">Memo</string>
@@ -21,4 +20,19 @@
     <string name="expand_outfit">Expand outfit</string>
     <string name="collapse_outfit">Collapse outfit</string>
     <string name="unnamed_outfit">Untitled Outfit</string>
+
+    <string name="discover_title">Collection</string>
+    <string name="discover_guide">Swipe to explore the collection.</string>
+    <string name="discover_load_error">Could not load clothes.</string>
+    <string name="retry">Retry</string>
+
+    <string name="delete_outfit">Delete</string>
+    <string name="save_outfit_changes">Save</string>
+
+    <string name="saved_looks">Saved looks</string>
+    <string name="saved_looks_guide">Love your StylE! Tap to see your notes.</string>
+    <string name="saved_outfit_count">Saved looks: %1$d</string>
+    <string name="saved_looks_empty">No looks saved yet</string>
+
+    <string name="style_tab">Style</string>
 </resources>

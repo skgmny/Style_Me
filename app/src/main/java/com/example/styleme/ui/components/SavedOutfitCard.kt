@@ -24,19 +24,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
+import coil.compose.AsyncImage
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.styleme.R
 import com.example.styleme.data.SavedOutfit
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 
 @Composable
 fun SavedOutfitCard(
     outfit: SavedOutfit,
     onNameChange: (String) -> Unit,
     onMemoChange: (String) -> Unit,
+    onSave: () -> Unit,
+    onDelete: () -> Unit,
     modifier: Modifier = Modifier,
-    initiallyExpanded: Boolean = false
+    initiallyExpanded: Boolean = false,
+    onCollapse: () -> Unit = {}
 ) {
     var expanded by remember {
         mutableStateOf(initiallyExpanded)
@@ -72,6 +77,7 @@ fun SavedOutfitCard(
                 IconButton(
                     onClick = {
                         expanded = !expanded
+                        if (!expanded) onCollapse()
                     }
                 ) {
                     Icon(
@@ -108,15 +114,14 @@ fun SavedOutfitCard(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // 상하의신발 묶음
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.7f)
                         .align(Alignment.CenterHorizontally),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Image(
-                        painter = painterResource(outfit.topImage),
+                    AsyncImage(
+                        model = outfit.topImage,
                         contentDescription = stringResource(R.string.section_top),
                         alignment = Alignment.TopCenter,
                         modifier = Modifier
@@ -125,6 +130,42 @@ fun SavedOutfitCard(
                                 dimensionResource(R.dimen.saved_top_height)
                             )
                     )
+                    AsyncImage(
+                        model = outfit.bottomImage,
+                        contentDescription = stringResource(R.string.section_bottom),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(dimensionResource(R.dimen.saved_bottom_height))
+                    )
+
+                    AsyncImage(
+                        model = outfit.shoesImage,
+                        contentDescription = stringResource(R.string.section_shoes),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(dimensionResource(R.dimen.saved_shoes_height))
+                    )
+
+
+                }
+
+                TextField(
+                    value = outfit.memo,
+                    onValueChange = onMemoChange,
+                    label = { Text(stringResource(R.string.memo_label)) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    OutlinedButton(onClick = onDelete) {
+                        Text(stringResource(R.string.delete_outfit))
+                    }
+                    Button(onClick = onSave) {
+                        Text(stringResource(R.string.save_outfit_changes))
+                    }
                 }
             }
         }

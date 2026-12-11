@@ -10,15 +10,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.example.styleme.R
+import coil.compose.AsyncImage
 
 @Composable
 fun ClothesSelector(
     title: String,
-    imageRes: Int,
+    imageUrl: String,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     imageHeight: Dp,
@@ -37,8 +37,8 @@ fun ClothesSelector(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            Image(
-                painter = painterResource(imageRes),
+            AsyncImage(
+                model = imageUrl,
                 contentDescription = title,
                 alignment = Alignment.Center,
                 modifier = Modifier

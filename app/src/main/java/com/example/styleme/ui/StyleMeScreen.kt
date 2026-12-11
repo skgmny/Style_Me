@@ -1,33 +1,21 @@
 package com.example.styleme.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,89 +27,66 @@ import com.example.styleme.data.topImages
 import com.example.styleme.ui.components.ClothesSelector
 import com.example.styleme.ui.components.SavedOutfitCard
 import com.example.styleme.ui.theme.StyleMeTheme
+import com.example.styleme.network.ClothingItem
+
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 //기본 프리뷰
-@Preview(showBackground = true)
-@Composable
-fun StyleMeScreenPreview() {
-    StyleMeTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            StyleMeScreen()
-        }
-    }
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun StyleMeScreenPreview() {
+//    StyleMeTheme {
+//        Surface(
+//            modifier = Modifier.fillMaxSize()
+//        ) {
+//            StyleMeScreen()
+//        }
+//    }
+//}
 
-// 저장한 코디 프리뷰
-@Preview(showBackground = true)
-@Composable
-fun SavedOutfitCardPreview() {
-    StyleMeTheme {
-        SavedOutfitCard(
-            outfit = SavedOutfit(
-                topImage = R.drawable.top_04,
-                bottomImage = R.drawable.bottom_05,
-                shoesImage = R.drawable.shoes_04,
-                name = "My Outfit",
-                memo = "What a masterpiece!"
-            ),
-            onNameChange = {},
-            onMemoChange = {},
-            modifier = Modifier.fillMaxWidth(),
-            initiallyExpanded = true
-        )
-    }
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun SavedOutfitCardPreview() {
+//    StyleMeTheme {
+//        SavedOutfitCard(
+//            outfit = SavedOutfit(
+//                topImage = R.drawable.top_04,
+//                bottomImage = R.drawable.bottom_05,
+//                shoesImage = R.drawable.shoes_04,
+//                name = "My Outfit",
+//                memo = "What a masterpiece!"
+//            ),
+//            onNameChange = {},
+//            onMemoChange = {},
+//            modifier = Modifier.fillMaxWidth(),
+//            initiallyExpanded = true
+//        )
+//    }
+//}
 
-//시작//
 @Composable
 fun StyleMeScreen(
-    modifier: Modifier = Modifier
+    clothes: List<ClothingItem>,
+    modifier: Modifier = Modifier,
+    savedOutfitViewModel: SavedOutfitViewModel = viewModel(
+        factory = AppViewModelProvider.Factory
+    )
 ) {
+    val topImages = clothes.filter { it.category == "top" }.map { it.imageUrl }
+    val bottomImages = clothes.filter { it.category == "bottom" }.map { it.imageUrl }
+    val shoesImages = clothes.filter { it.category == "shoes" }.map { it.imageUrl }
 
-
-    var topIndex by remember { mutableStateOf(0) }
-
-    var bottomIndex by remember { mutableStateOf(0) }
-
-    var shoesIndex by remember { mutableStateOf(0) }
-
-    val savedOutfits = remember {
-        mutableStateListOf<SavedOutfit>()
+    if (topImages.isEmpty() || bottomImages.isEmpty() || shoesImages.isEmpty()) {
+        return
     }
 
-    Column( //전체를 세로로 배체
+    val topIndex = savedOutfitViewModel.topIndex.coerceIn(0, topImages.lastIndex)
+    val bottomIndex = savedOutfitViewModel.bottomIndex.coerceIn(0, bottomImages.lastIndex)
+    val shoesIndex = savedOutfitViewModel.shoesIndex.coerceIn(0, shoesImages.lastIndex)
+
+    Column(
         modifier = modifier.fillMaxSize()
     ) {
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .padding(
-                    dimensionResource(R.dimen.screen_padding)
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(
-                dimensionResource(R.dimen.logo_spacing)
-            )
-        ) {
-            Image(
-                painter = painterResource(R.drawable.logo_style_me),
-                contentDescription = null,
-                modifier = Modifier.size(
-                    dimensionResource(R.dimen.logo_icon_size)
-                )
-            )
-
-            Text(
-                text = stringResource(R.string.style_me_title),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        }
-
 
         LazyColumn(
             modifier = Modifier.weight(1f),
@@ -132,7 +97,7 @@ fun StyleMeScreen(
                 dimensionResource(R.dimen.section_spacing)
             )
         ) {
-            //안내문구
+
             item {
                 Box(
                     modifier = Modifier
@@ -149,42 +114,26 @@ fun StyleMeScreen(
                 }
             }
 
-            //상의 (상하의신발 다 똑같음)
+
             item {
                 ClothesSelector(
                     title = stringResource(R.string.section_top),
-                    imageRes = topImages[topIndex],
+                    imageUrl = topImages[topIndex],
                     imageHeight = dimensionResource(R.dimen.clothing_image_size),
-                    onPrevious = {
-                        topIndex =
-                            if (topIndex == 0) topImages.lastIndex
-                            else topIndex - 1
-                    },
-                    onNext = {
-                        topIndex =
-                            if (topIndex == topImages.lastIndex) 0
-                            else topIndex + 1
-                    },
+                    onPrevious = { savedOutfitViewModel.moveTop(-1, topImages.size) },
+                    onNext = { savedOutfitViewModel.moveTop(1, topImages.size) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
-            //하의
+
             item {
                 ClothesSelector(
                     title = stringResource(R.string.section_bottom),
-                    imageRes = bottomImages[bottomIndex],
+                    imageUrl = bottomImages[bottomIndex],
                     imageHeight = dimensionResource(R.dimen.bottom_image_height),
-                    onPrevious = {
-                        bottomIndex =
-                            if (bottomIndex == 0) bottomImages.lastIndex
-                            else bottomIndex - 1
-                    },
-                    onNext = {
-                        bottomIndex =
-                            if (bottomIndex == bottomImages.lastIndex) 0
-                            else bottomIndex + 1
-                    },
+                    onPrevious = { savedOutfitViewModel.moveBottom(-1, bottomImages.size) },
+                    onNext = { savedOutfitViewModel.moveBottom(1, bottomImages.size) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -193,18 +142,10 @@ fun StyleMeScreen(
             item {
                 ClothesSelector(
                     title = stringResource(R.string.section_shoes),
-                    imageRes = shoesImages[shoesIndex],
+                    imageUrl = shoesImages[shoesIndex],
                     imageHeight = dimensionResource(R.dimen.shoes_image_height),
-                    onPrevious = {
-                        shoesIndex =
-                            if (shoesIndex == 0) shoesImages.lastIndex
-                            else shoesIndex - 1
-                    },
-                    onNext = {
-                        shoesIndex =
-                            if (shoesIndex == shoesImages.lastIndex) 0
-                            else shoesIndex + 1
-                    },
+                    onPrevious = { savedOutfitViewModel.moveShoes(-1, shoesImages.size) },
+                    onNext = { savedOutfitViewModel.moveShoes(1, shoesImages.size) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -219,7 +160,7 @@ fun StyleMeScreen(
                             shoesImage = shoesImages[shoesIndex],
                         )
 
-                        savedOutfits.add(outfit)
+                        savedOutfitViewModel.saveOutfit(outfit)
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -227,32 +168,6 @@ fun StyleMeScreen(
                 }
             }
 
-            // 저장한 코디 개수
-            item {
-                Text(
-                    text = stringResource(
-                        R.string.saved_outfit_count,
-                        savedOutfits.size
-                    )
-                )
-            }
-
-            itemsIndexed(savedOutfits) { index, outfit ->
-                SavedOutfitCard(
-                    outfit = outfit,
-                    onNameChange = { newName ->
-                        savedOutfits[index] = savedOutfits[index].copy(
-                            name = newName
-                        )
-                    },
-                    onMemoChange = { newText ->
-                        savedOutfits[index] = savedOutfits[index].copy(
-                            memo = newText
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
         }
     }
 }

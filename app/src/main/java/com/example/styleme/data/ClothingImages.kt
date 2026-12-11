@@ -17,21 +17,21 @@ val topImages = listOf(
 
 val bottomImages = listOf(
     R.drawable.bottom_01,
-    R.drawable.bottom_02,
-    R.drawable.bottom_03,
+    R.drawable.bottom_14,
+    R.drawable.bottom_12,
     R.drawable.bottom_04,
-    R.drawable.bottom_05,
-    R.drawable.bottom_06,
+    R.drawable.bottom_13,
+    R.drawable.bottom_02,
     R.drawable.bottom_07,
-    R.drawable.bottom_08,
+    R.drawable.bottom_03,
     R.drawable.bottom_09,
     R.drawable.bottom_10
 )
 
 val shoesImages = listOf(
-    R.drawable.shoes_01,
-    R.drawable.shoes_02,
     R.drawable.shoes_03,
+    R.drawable.shoes_02,
+    R.drawable.shoes_01,
     R.drawable.shoes_04,
     R.drawable.shoes_05,
     R.drawable.shoes_06,

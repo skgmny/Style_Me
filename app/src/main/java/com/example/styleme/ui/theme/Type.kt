@@ -6,11 +6,11 @@ import androidx.compose.ui.text.font.FontFamily
 import com.example.styleme.R
 
 private val displayFontFamily = FontFamily(
-    Font(R.font.emilyscandy_regular)
+    Font(R.font.yesteryear_regular)
 )
 
 private val bodyFontFamily = FontFamily(
-    Font(R.font.margarine_regular)
+    Font(R.font.abhaya_libre_bold)
 )
 
 private val baseline = Typography()
