@@ -96,12 +96,6 @@
     "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_16.png"
   },
   {
-    "id": "top_17",
-    "name": "Top 17",
-    "category": "top",
-    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_17.png"
-  },
-  {
     "id": "bottom_01",
     "name": "Bottom 01",
     "category": "bottom",
