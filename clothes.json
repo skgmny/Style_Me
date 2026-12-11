@@ -60,6 +60,48 @@
     "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_10.png"
   },
   {
+    "id": "top_11",
+    "name": "Top 11",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_11.png"
+  },
+  {
+    "id": "top_12",
+    "name": "Top 12",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_12.png"
+  },
+  {
+    "id": "top_13",
+    "name": "Top 13",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_13.png"
+  },
+  {
+    "id": "top_14",
+    "name": "Top 14",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_14.png"
+  },
+  {
+    "id": "top_15",
+    "name": "Top 15",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_15.png"
+  },
+  {
+    "id": "top_16",
+    "name": "Top 16",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_16.png"
+  },
+  {
+    "id": "top_17",
+    "name": "Top 17",
+    "category": "top",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/top_17.png"
+  },
+  {
     "id": "bottom_01",
     "name": "Bottom 01",
     "category": "bottom",
@@ -178,5 +220,35 @@
     "name": "Shoes 10",
     "category": "shoes",
     "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_10.png"
+  },
+  {
+    "id": "shoes_11",
+    "name": "Shoes 11",
+    "category": "shoes",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_11.png"
+  },
+  {
+    "id": "shoes_12",
+    "name": "Shoes 12",
+    "category": "shoes",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_12.png"
+  },
+  {
+    "id": "shoes_13",
+    "name": "Shoes 13",
+    "category": "shoes",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_13.png"
+  },
+  {
+    "id": "shoes_14",
+    "name": "Shoes 14",
+    "category": "shoes",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_14.png"
+  },
+  {
+    "id": "shoes_15",
+    "name": "Shoes 15",
+    "category": "shoes",
+    "imageUrl": "https://raw.githubusercontent.com/skgmny/Style_Me/master/app/src/main/res/drawable/shoes_15.png"
   }
 ]
